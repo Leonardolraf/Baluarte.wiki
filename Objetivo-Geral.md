@@ -1,5 +1,0 @@
-O **Baluarte** é uma plataforma web integrada de segurança ofensiva e educacional voltada para empresas de médio porte. Seu propósito central é unificar, em um único ambiente, a identificação automatizada de vulnerabilidades técnicas em aplicações web e a simulação de campanhas de phishing para conscientização dos colaboradores.
-
-A ideia é simples: a maioria das organizações sofre com brechas técnicas *e* com funcionários despreparados para ataques de engenharia social — e, na maioria das vezes, essas duas frentes são tratadas por ferramentas separadas, que não conversam entre si. O Baluarte resolve isso entregando uma visão consolidada do risco de segurança da organização, com relatórios unificados e planos de remediação acessíveis, sem exigir que a empresa tenha uma equipe de segurança dedicada ou orçamento enterprise.
-
-Em resumo: o Baluarte existe para que gestores de TI e analistas de segurança consigam enxergar, de um só lugar, o quanto sua organização está exposta — tanto no código quanto nas pessoas.
