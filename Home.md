@@ -1,1 +1,1 @@
-Welcome to the Baluarte wiki!
+[quero saber](https://github.com/Leonardolraf/Baluarte/wiki/%5B01%5D-OBJETIVO-GERAL)
