@@ -1,4 +1,4 @@
-Esta página reúne todos os casos de teste modelados para o Baluarte, organizados por técnica. Cada caso segue o template definido na página [[10. MODELO DE CASO DE TESTE]].
+Esta página reúne todos os casos de teste modelados para o Baluarte, organizados por técnica. Cada caso segue o template definido na página. [[[10. MODELO DE CASO DE TESTE]]](https://github.com/Leonardolraf/Baluarte/wiki/%5B10%5D-MODELO-DE-CASO-DE-TESTE)
 
 ## Índice por Técnica
 
