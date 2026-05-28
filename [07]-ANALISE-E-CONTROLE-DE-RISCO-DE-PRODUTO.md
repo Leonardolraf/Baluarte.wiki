@@ -1,14 +1,16 @@
-S = Severidade | O = Ocorrência | D = Detecção
-RPN = Risk Priority Number (S × O × D)
+# [07] Análise e Controle de Risco de Produto
+
+**S** = Severidade | **O** = Ocorrência | **D** = Detecção
+**RPN** = Risk Priority Number (S × O × D)
 
 Escala de 1 a 10 para cada dimensão: quanto maior, pior.
 
 ---
 
-# 7.1 Tabela FMEA
+## 7.1 Tabela FMEA
 
-| ID | Função | Modo de Falha | Efeito da Falha | Causa | S | O | D | RPN | Ação Recomendada |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ID | Função | Modo de Falha | Efeito da Falha | Causa | S | O | D | RPN | Ação de Controle |
+|---|---|---|---|---|---|---|---|---|---|
 | **F1** | Autenticação | Token JWT não expira após inatividade de 30 min | Sessão de usuário permanece ativa indefinidamente; risco de acesso indevido por terceiros em estação compartilhada | Falta de verificação do tempo de inatividade no middleware de sessão | 8 | 5 | 3 | 120 | **Teste de expiração de sessão** via Postman: verificar se requisição com token expirado retorna HTTP 401 |
 | **F2** | Autenticação | Conta não bloqueia após 5 tentativas incorretas consecutivas | Ataque de força bruta fica sem limitação; credenciais podem ser descobertas por tentativa e erro | Ausência de contador de tentativas falhas ou lógica de bloqueio temporário no backend | 9 | 4 | 2 | 72 | **Teste de bloqueio por tentativas** via Postman: disparar 6 requisições de login com senha incorreta e verificar se a 6ª retorna HTTP 429 e mensagem de bloqueio |
 | **F3** | Controle de Acesso (RBAC) | Colaborador consegue acessar rota restrita de Analista/Administrador | Quebra de isolamento entre perfis; dados de varreduras e campanhas expostos a quem não deveria ver | Validação de perfil ausente ou incorreta no middleware de autorização para determinadas rotas | 9 | 3 | 2 | 54 | **Teste de acesso não autorizado** via Postman: autenticar como Colaborador e tentar GET /api/scans; verificar retorno HTTP 403 |
@@ -22,12 +24,12 @@ Escala de 1 a 10 para cada dimensão: quanto maior, pior.
 
 ---
 
-# 7.2 Matriz FMEA
+## 7.2 Matriz FMEA
 
 Representação gráfica Severidade × Ocorrência. Cada célula indica quais modos de falha estão posicionados naquele cruzamento.
 
 | Ocorrência → / Severidade ↓ | **1–2 (Remota)** | **3–4 (Pouca)** | **5–6 (Moderada)** | **7–8 (Alta)** | **9–10 (Crítica)** |
-| --- | --- | --- | --- | --- | --- |
+|---|---|---|---|---|---|
 | **9–10 (Crítico)** | F8 | F2, F3, F6 | — | — | — |
 | **7–8 (Alto)** | — | F7 | F1, F4, F5, F10 | — | — |
 | **5–6 (Moderado)** | — | — | F9 | — | — |
