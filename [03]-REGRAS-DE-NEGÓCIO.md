@@ -1,10 +1,20 @@
-| ID | Título da Regra | Descrição da Restrição / Diretriz |
-| --- | --- | --- |
-| **RN-001** | Política de Senhas | Toda conta exige senha com no mínimo 8 caracteres combinando letras maiúsculas, minúsculas, números e ao menos um caractere especial. Senhas fora do padrão são rejeitadas no cadastro e na alteração. |
-| **RN-002** | Continuidade Administrativa | A plataforma deve ter ao menos um Administrador ativo a qualquer momento. A exclusão ou desativação do último Administrador é bloqueada pelo sistema. |
-| **RN-003** | Restrição de Varredura | Varreduras só podem ser iniciadas em ativos com status *Ativo*. Não é permitido executar duas varreduras simultâneas no mesmo ativo. |
-| **RN-004** | Escopo de Phishing | Campanhas de phishing simulado só podem ser disparadas para e-mails cadastrados internamente na plataforma. O envio para endereços externos é vedado. |
-| **RN-005** | Contextualização do Treinamento | Ao clicar no link de phishing simulado, o Colaborador deve ser redirecionado imediatamente para o módulo de treinamento específico ao tipo de ataque da campanha. |
-| **RN-006** | Sigilo de Resultados | Dados individuais de interação com campanhas (quem abriu, clicou ou submeteu dados) são visíveis apenas para Administradores e Analistas. Colaboradores visualizam apenas o próprio histórico. |
-| **RN-007** | Cálculo Dinâmico de Risco | A pontuação de risco de um ativo é calculada pela soma ponderada das pontuações CVSS v3.1 das vulnerabilidades abertas e recalculada a cada mudança de status. Faixas: Crítico (≥ 9,0), Alto (7,0–8,9), Médio (4,0–6,9), Baixo (< 4,0). |
-| **RN-008** | Log de Auditoria Imutável | Toda ação relevante (login, varredura, campanha, mudança de status, gestão de usuários) é registrada em log imutável com timestamp UTC e identificador do executor. Nenhum perfil pode editar ou excluir esses registros. |
+# Regras de Negócio
+
+As regras abaixo descrevem **o que o Administrador da plataforma precisa que aconteça** para que a operação do Baluarte se mantenha segura, controlada e em conformidade. Cada regra parte de uma necessidade do gestor — não da implementação técnica por trás dela.
+
+---
+
+| ID | O que o Administrador precisa garantir |
+|---|---|
+| **RN-001** | Que nenhum usuário consiga criar uma senha fraca. A plataforma só aceita senhas com pelo menos 8 caracteres, misturando maiúsculas, minúsculas, números e algum caractere especial. |
+| **RN-002** | Que a plataforma nunca fique sem um responsável. Sempre tem que existir pelo menos um Administrador ativo — tentar remover o último é bloqueado pelo sistema. |
+| **RN-003** | Que varreduras só rodem em ativos previamente cadastrados e que estejam ativos. Não pode rodar duas varreduras ao mesmo tempo no mesmo ativo. |
+| **RN-004** | Que campanhas de phishing simulado nunca sejam disparadas para gente de fora. Só pessoas internas cadastradas na plataforma recebem o e-mail simulado. |
+| **RN-005** | Que o colaborador que clicar no link de phishing receba na hora um treinamento sobre **aquele tipo específico** de ataque — não um conteúdo genérico. |
+| **RN-006** | Que os resultados individuais das campanhas (quem clicou, quem caiu) fiquem restritos a Administradores e Analistas. Cada colaborador só vê o próprio histórico. |
+| **RN-007** | Que a pontuação de risco dos ativos sempre reflita a situação atual: assim que uma vulnerabilidade é resolvida, a pontuação se atualiza sozinha. |
+| **RN-008** | Que toda ação importante na plataforma fique registrada de forma permanente. Nem o próprio Administrador consegue apagar ou alterar esses registros. |
+
+---
+
+> **Observação:** as fontes normativas (NIST, LGPD, CVSS, ISO/IEC 27001), as referências cruzadas com Histórias de Usuário (US-XXX) e os critérios técnicos detalhados de cada regra estão documentados no **Documento de Requisitos de Software (DRS)** — esta página é a visão de gestão da operação.
