@@ -1,3 +1,14 @@
+# Baluarte — Plataforma de Segurança
+
+Plataforma web integrada de segurança ofensiva e conscientização voltada a empresas de médio porte.
+Combina varredura automática de vulnerabilidades OWASP Top 10 com campanhas de phishing simulado e dashboard unificado de risco.
+
+**Equipe:** Leonardo Rodrigues · Edson Marcelino
+**Repositório:** https://github.com/Leonardolraf/Baluarte
+**Disciplinas:** Oscar (Metodologia de Desenvolvimento de Software) · Teste de Software — UCB
+
+---
+
 ### **--- SUMÁRIO ---**
 
 [[01] - OBJETIVO GERAL](https://github.com/Leonardolraf/Baluarte/wiki/%5B01%5D-OBJETIVO-GERAL)
