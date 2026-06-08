@@ -5,7 +5,7 @@ Combina varredura automática de vulnerabilidades OWASP Top 10 com campanhas de 
 
 **Equipe:** Leonardo Rodrigues · Edson Marcelino
 **Repositório:** https://github.com/Leonardolraf/Baluarte
-**Disciplinas:** Oscar (Metodologia de Desenvolvimento de Software) · Teste de Software — UCB
+**Disciplinas:** Teste  de Software — UCB
 
 ---
 
