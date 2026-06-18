@@ -34,3 +34,37 @@ Combina varredura automática de vulnerabilidades OWASP Top 10 com campanhas de 
 [[10] MODELO DE CASO DE TESTE](https://github.com/Leonardolraf/Baluarte/wiki/%5B10%5D-MODELO-DE-CASO-DE-TESTE)
 
 [[11] MODELAGEM](https://github.com/Leonardolraf/Baluarte/wiki/%5B11%5D-MODELAGEM)
+
+---
+
+### **--- TESTES DE SOFTWARE (N2 AT1) ---**
+
+**Leonardo Rodrigues**
+
+[[12] TESTE DE API - LOGIN](https://github.com/Leonardolraf/Baluarte/wiki/%5B12%5D-TESTE-DE-API-LOGIN)
+
+[[13] TESTE DE API - VARREDURA](https://github.com/Leonardolraf/Baluarte/wiki/%5B13%5D-TESTE-DE-API-VARREDURA)
+
+[[14] TESTE DE UI - CADASTRO DE USUARIO](https://github.com/Leonardolraf/Baluarte/wiki/%5B14%5D-TESTE-DE-UI-CADASTRO-DE-USUARIO)
+
+[[15] TESTE DE UI - CAMPANHA DE PHISHING](https://github.com/Leonardolraf/Baluarte/wiki/%5B15%5D-TESTE-DE-UI-CAMPANHA-DE-PHISHING)
+
+**Edson Marcelino**
+
+[[16] TESTE DE API - GESTAO DE ATIVOS](https://github.com/Leonardolraf/Baluarte/wiki/%5B16%5D-TESTE-DE-API-GESTAO-DE-ATIVOS)
+
+[[17] TESTE DE API - GESTAO DE USUARIOS](https://github.com/Leonardolraf/Baluarte/wiki/%5B17%5D-TESTE-DE-API-GESTAO-DE-USUARIOS)
+
+[[18] TESTE DE UI - LOGIN](https://github.com/Leonardolraf/Baluarte/wiki/%5B18%5D-TESTE-DE-UI-LOGIN)
+
+[[19] TESTE DE UI - ALTERAR SENHA](https://github.com/Leonardolraf/Baluarte/wiki/%5B19%5D-TESTE-DE-UI-ALTERAR-SENHA)
+
+**André Ribamar Martins da Silva**
+
+[[20] TESTE DE API - CAMPANHAS DE PHISHING](https://github.com/Leonardolraf/Baluarte/wiki/%5B20%5D-TESTE-DE-API-CAMPANHAS-DE-PHISHING)
+
+[[21] TESTE DE API - CLASSIFICACAO CVSS](https://github.com/Leonardolraf/Baluarte/wiki/%5B21%5D-TESTE-DE-API-CLASSIFICACAO-CVSS)
+
+[[22] TESTE DE UI - CADASTRO DE ATIVO](https://github.com/Leonardolraf/Baluarte/wiki/%5B22%5D-TESTE-DE-UI-CADASTRO-DE-ATIVO)
+
+[[23] TESTE DE UI - RESET DE SENHA](https://github.com/Leonardolraf/Baluarte/wiki/%5B23%5D-TESTE-DE-UI-RESET-DE-SENHA)
