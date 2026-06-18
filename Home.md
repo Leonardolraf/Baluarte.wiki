@@ -29,7 +29,7 @@ Combina varredura automática de vulnerabilidades OWASP Top 10 com campanhas de 
 
 [[08] CONTROLE DE RISCO](https://github.com/Leonardolraf/Baluarte/wiki/%5B08%5D-CONTROLE-DE-RISCO)
 
-[[09] MONITORAMENTO: RASTREABILIDADE](https://github.com/Leonardolraf/Baluarte/wiki/%5B09%5D-MONITORAMENTO:-RASTREABILIDADE)
+[[09] MONITORAMENTO RASTREABILIDADE](https://github.com/Leonardolraf/Baluarte/wiki/%5B09%5D-MONITORAMENTO-RASTREABILIDADE)
 
 [[10] MODELO DE CASO DE TESTE](https://github.com/Leonardolraf/Baluarte/wiki/%5B10%5D-MODELO-DE-CASO-DE-TESTE)
 
