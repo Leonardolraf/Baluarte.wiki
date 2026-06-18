@@ -8,51 +8,114 @@ Este é um dos dois testes de API entregues por **Leonardo Rodrigues** na N2 AT1
 
 ## 1. Modelagem (Partição de Equivalência)
 
-**Endpoint sob teste:** `POST /api/login`
-**Técnica:** Partição de Equivalência — as entradas (e-mail e senha) são divididas em classes válidas e inválidas; testa-se um representante de cada classe.
-**Objetivo:** validar a autenticação e o tratamento de credenciais conforme o requisito **R1 — Autenticação com controle de sessão (JWT)**.
+**Endpoint:** `POST /api/login`
+**Técnica:** Partição de Equivalência — as entradas (e-mail e senha) são divididas em classes válidas e inválidas; testa-se um representante de cada classe. Atende ao requisito **R1 — Autenticação com controle de sessão (JWT)**.
 
-### Classes de Equivalência
+### Partições de Equivalência
 
-| Classe | E-mail | Senha | Tipo |
+| Índice | Partição | Descrição | Resultado Esperado |
 |---|---|---|---|
-| CE1 | Formato válido + cadastrado | Correta | **Válida** |
-| CE2 | Formato inválido (sem `@`) | Qualquer | Inválida |
-| CE3 | Formato válido + não cadastrado | Qualquer | Inválida |
-| CE4 | Vazio | Qualquer | Inválida |
-| CE5 | Formato válido + cadastrado | Incorreta | Inválida |
-| CE6 | Formato válido + cadastrado | Vazia | Inválida |
+| P1 | Credenciais válidas | E-mail cadastrado + senha correta | 200 — Autenticado com sucesso |
+| P2 | E-mail mal formatado | E-mail sem `@` | 400 — Formato de e-mail inválido |
+| P3 | E-mail não cadastrado | Formato válido, usuário inexistente | 401 — E-mail ou senha inválidos |
+| P4 | E-mail ausente | Campo e-mail vazio | 400 — E-mail é obrigatório |
+| P5 | Senha incorreta | Usuário existe, senha errada | 401 — E-mail ou senha inválidos |
+| P6 | Senha ausente | Campo senha vazio | 400 — Senha é obrigatória |
 
-### Casos de Teste
+### Casos de teste
 
-| ID | Classe | Entrada (email / senha) | Resultado Esperado | Tipo |
-|---|---|---|---|---|
-| CT-L1 | CE1 | `analista@empresa.com` / `Senha@123` | HTTP 200, `status: sucesso`, token e perfil retornados | Válido |
-| CT-L2 | CE2 | `analista-empresa.com` / `Senha@123` | HTTP 400, `EMAIL_INVALIDO` | Inválido |
-| CT-L3 | CE3 | `naoexiste@empresa.com` / `Senha@123` | HTTP 401, `CREDENCIAIS_INVALIDAS` | Inválido |
-| CT-L4 | CE4 | `` (vazio) / `Senha@123` | HTTP 400, `EMAIL_OBRIGATORIO` | Inválido |
-| CT-L5 | CE5 | `analista@empresa.com` / `SenhaErrada` | HTTP 401, `CREDENCIAIS_INVALIDAS` | Inválido |
-| CT-L6 | CE6 | `analista@empresa.com` / `` (vazia) | HTTP 400, `SENHA_OBRIGATORIA` | Inválido |
+**CT01 — Partição P1: Credenciais válidas**
+```json
+{
+  "email": "analista@empresa.com",
+  "senha": "Senha@123"
+}
+```
+Resultado esperado
+```
+200 — Autenticado com sucesso (retorna token e perfil)
+```
 
-**Critério de aprovação:** CE1 autentica com sucesso (token + perfil); todas as classes inválidas retornam erro com o código correspondente, **sem** autenticar.
+**CT02 — Partição P2: E-mail mal formatado**
+```json
+{
+  "email": "analista-empresa.com",
+  "senha": "Senha@123"
+}
+```
+Resultado esperado
+```
+400 — Formato de e-mail inválido
+```
+
+**CT03 — Partição P3: E-mail não cadastrado**
+```json
+{
+  "email": "naoexiste@empresa.com",
+  "senha": "Senha@123"
+}
+```
+Resultado esperado
+```
+401 — E-mail ou senha inválidos
+```
+
+**CT04 — Partição P4: E-mail ausente**
+```json
+{
+  "email": "",
+  "senha": "Senha@123"
+}
+```
+Resultado esperado
+```
+400 — E-mail é obrigatório
+```
+
+**CT05 — Partição P5: Senha incorreta**
+```json
+{
+  "email": "analista@empresa.com",
+  "senha": "SenhaErrada"
+}
+```
+Resultado esperado
+```
+401 — E-mail ou senha inválidos
+```
+
+**CT06 — Partição P6: Senha ausente**
+```json
+{
+  "email": "analista@empresa.com",
+  "senha": ""
+}
+```
+Resultado esperado
+```
+400 — Senha é obrigatória
+```
 
 ---
 
 ## 2. Documentação do Endpoint
 
-**Método e rota**
-
+**Endpoint**
 ```
 POST /api/login
 ```
 
-**Headers**
+**Descrição**
+
+Autentica um usuário a partir de e-mail e senha. Em caso de sucesso, retorna um token de sessão e o perfil do usuário; caso contrário, retorna o erro correspondente.
+
+**Requisição — Headers**
 
 | Key | Value |
 |---|---|
 | Content-Type | application/json |
 
-**Body (Request)**
+**Requisição — Body**
 
 ```json
 {
@@ -77,7 +140,7 @@ POST /api/login
 }
 ```
 
-`400 — E-mail/senha ausente ou e-mail mal formatado`
+`400 — E-mail mal formatado`
 ```json
 {
   "status": "erro",
@@ -86,7 +149,26 @@ POST /api/login
   "timestamp": "2026-06-18T02:41:52Z"
 }
 ```
-> Códigos `400` possíveis: `EMAIL_OBRIGATORIO`, `SENHA_OBRIGATORIA`, `EMAIL_INVALIDO`.
+
+`400 — E-mail obrigatório`
+```json
+{
+  "status": "erro",
+  "mensagem": "E-mail é obrigatório",
+  "codigoErro": "EMAIL_OBRIGATORIO",
+  "timestamp": "2026-06-18T02:41:52Z"
+}
+```
+
+`400 — Senha obrigatória`
+```json
+{
+  "status": "erro",
+  "mensagem": "Senha é obrigatória",
+  "codigoErro": "SENHA_OBRIGATORIA",
+  "timestamp": "2026-06-18T02:41:52Z"
+}
+```
 
 `401 — Credenciais inválidas`
 ```json
@@ -97,7 +179,7 @@ POST /api/login
   "timestamp": "2026-06-18T02:41:52Z"
 }
 ```
-> A mesma resposta é usada para e-mail não cadastrado e senha incorreta, para não revelar qual dos dois falhou.
+> A mesma resposta `401` é usada para e-mail não cadastrado e senha incorreta, para não revelar qual dos dois falhou.
 
 ---
 
@@ -105,9 +187,12 @@ POST /api/login
 
 **Coleção:** `Baluarte-N2AT1.postman_collection.json` · **Ambiente:** `Baluarte-local.postman_environment.json` (variável `baseUrl = http://localhost:8080`). Importe os dois no Postman (ou rode via `newman`).
 
-**Configuração padrão da requisição**
+**URL**
+```
+POST http://localhost:8080/api/login
+```
 
-`POST {{baseUrl}}/api/login`
+**Configuração padrão da requisição**
 
 | Seção | Valor |
 |---|---|
@@ -116,12 +201,12 @@ POST /api/login
 
 Cada caso de teste é uma requisição com o seu **Body (Request)** e um script em **Tests** (aba *Tests* do Postman) que valida status e corpo.
 
-### CT-L1 — CE1 credenciais válidas
+### Caso de Teste 01 — Credenciais válidas
 **Body (Request)**
 ```json
 { "email": "analista@empresa.com", "senha": "Senha@123" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
@@ -137,12 +222,12 @@ var dados = pm.response.json().dados;
 if (dados && dados.token) { pm.collectionVariables.set("token", dados.token); }
 ```
 
-### CT-L2 — CE2 e-mail com formato inválido
+### Caso de Teste 02 — E-mail mal formatado
 **Body (Request)**
 ```json
 { "email": "analista-empresa.com", "senha": "Senha@123" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
@@ -154,12 +239,12 @@ pm.test("Mensagem de formato de e-mail inválido", function () {
 });
 ```
 
-### CT-L3 — CE3 e-mail não cadastrado
+### Caso de Teste 03 — E-mail não cadastrado
 **Body (Request)**
 ```json
 { "email": "naoexiste@empresa.com", "senha": "Senha@123" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 401", function () {
     pm.response.to.have.status(401);
@@ -169,12 +254,12 @@ pm.test("Credenciais inválidas", function () {
 });
 ```
 
-### CT-L4 — CE4 e-mail vazio
+### Caso de Teste 04 — E-mail ausente
 **Body (Request)**
 ```json
 { "email": "", "senha": "Senha@123" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
@@ -184,12 +269,12 @@ pm.test("E-mail é obrigatório", function () {
 });
 ```
 
-### CT-L5 — CE5 senha incorreta
+### Caso de Teste 05 — Senha incorreta
 **Body (Request)**
 ```json
 { "email": "analista@empresa.com", "senha": "SenhaErrada" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 401", function () {
     pm.response.to.have.status(401);
@@ -199,12 +284,12 @@ pm.test("Credenciais inválidas", function () {
 });
 ```
 
-### CT-L6 — CE6 senha vazia
+### Caso de Teste 06 — Senha ausente
 **Body (Request)**
 ```json
 { "email": "analista@empresa.com", "senha": "" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
@@ -214,7 +299,7 @@ pm.test("Senha é obrigatória", function () {
 });
 ```
 
-**Como executar:** com o stub no ar, no Postman use *Run collection* (pasta **1. Login**) ou, via CLI:
+**Execução:** com o stub no ar, no Postman use *Run collection* (pasta **1. Login**) ou, via CLI:
 ```
 newman run Baluarte-N2AT1.postman_collection.json -e Baluarte-local.postman_environment.json
 ```
@@ -223,20 +308,24 @@ newman run Baluarte-N2AT1.postman_collection.json -e Baluarte-local.postman_envi
 
 ## 4. Resultados
 
-Execução real da coleção contra `http://localhost:8080` (Newman). **6 requisições · 12 asserções · 0 falhas.**
+**Endpoint testado:** `POST /api/login`
 
-| Caso | Resultado esperado | Resultado obtido | Status |
-|---|---|---|---|
-| CT-L1 | 200 — autenticado | 200 — autenticado | ✅ Aprovado |
-| CT-L2 | 400 — `EMAIL_INVALIDO` | 400 — `EMAIL_INVALIDO` | ✅ Aprovado |
-| CT-L3 | 401 — `CREDENCIAIS_INVALIDAS` | 401 — `CREDENCIAIS_INVALIDAS` | ✅ Aprovado |
-| CT-L4 | 400 — `EMAIL_OBRIGATORIO` | 400 — `EMAIL_OBRIGATORIO` | ✅ Aprovado |
-| CT-L5 | 401 — `CREDENCIAIS_INVALIDAS` | 401 — `CREDENCIAIS_INVALIDAS` | ✅ Aprovado |
-| CT-L6 | 400 — `SENHA_OBRIGATORIA` | 400 — `SENHA_OBRIGATORIA` | ✅ Aprovado |
+### Ambiente de testes
 
-### Evidências (Response Body — Postman)
+| Item | Valor |
+|---|---|
+| Ferramenta | Postman / Newman |
+| Ambiente | Local (localhost) |
+| Base URL | http://localhost:8080 |
+| Data de execução | 18/06/2026 |
 
-**CT-L1 — 200**
+### Casos de Teste e Evidências
+
+**CT01 — Credenciais válidas**
+Resultado esperado: 200 — Autenticado com sucesso
+Resultado obtido: 200 — Autenticado com sucesso
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "sucesso",
@@ -250,7 +339,11 @@ Execução real da coleção contra `http://localhost:8080` (Newman). **6 requis
 }
 ```
 
-**CT-L2 — 400**
+**CT02 — E-mail mal formatado**
+Resultado esperado: 400 — Formato de e-mail inválido
+Resultado obtido: 400 — Formato de e-mail inválido
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -260,7 +353,11 @@ Execução real da coleção contra `http://localhost:8080` (Newman). **6 requis
 }
 ```
 
-**CT-L3 — 401**
+**CT03 — E-mail não cadastrado**
+Resultado esperado: 401 — E-mail ou senha inválidos
+Resultado obtido: 401 — E-mail ou senha inválidos
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -270,7 +367,11 @@ Execução real da coleção contra `http://localhost:8080` (Newman). **6 requis
 }
 ```
 
-**CT-L4 — 400**
+**CT04 — E-mail ausente**
+Resultado esperado: 400 — E-mail é obrigatório
+Resultado obtido: 400 — E-mail é obrigatório
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -280,7 +381,11 @@ Execução real da coleção contra `http://localhost:8080` (Newman). **6 requis
 }
 ```
 
-**CT-L5 — 401**
+**CT05 — Senha incorreta**
+Resultado esperado: 401 — E-mail ou senha inválidos
+Resultado obtido: 401 — E-mail ou senha inválidos
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -290,7 +395,11 @@ Execução real da coleção contra `http://localhost:8080` (Newman). **6 requis
 }
 ```
 
-**CT-L6 — 400**
+**CT06 — Senha ausente**
+Resultado esperado: 400 — Senha é obrigatória
+Resultado obtido: 400 — Senha é obrigatória
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -300,4 +409,10 @@ Execução real da coleção contra `http://localhost:8080` (Newman). **6 requis
 }
 ```
 
-**Conclusão:** todas as 6 classes de equivalência se comportaram conforme o esperado. A classe válida (CE1) autentica e devolve token + perfil; as 5 classes inválidas são rejeitadas com o código de erro específico, sem conceder acesso.
+### Resumo dos resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 6 | 6 | 0 |
+
+**Conclusão:** todas as 6 partições de equivalência se comportaram conforme o esperado, sem divergência entre o resultado esperado e o obtido. A partição válida (P1) autentica e devolve token + perfil; as 5 partições inválidas são rejeitadas com o código de erro específico, sem conceder acesso.

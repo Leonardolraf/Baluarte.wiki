@@ -2,58 +2,108 @@
 
 Segundo teste de API entregue por **Leonardo Rodrigues** na N2 AT1. Segue o template de [\[10\] MODELO DE CASO DE TESTE](https://github.com/Leonardolraf/Baluarte/wiki/%5B10%5D-MODELO-DE-CASO-DE-TESTE) e detalha o caso CT-04 da [\[11\] MODELAGEM](https://github.com/Leonardolraf/Baluarte/wiki/%5B11%5D-MODELAGEM). Diferente do login, este endpoint é **autenticado**: exige o token (Bearer) obtido em [\[12\] TESTE DE API — LOGIN](https://github.com/Leonardolraf/Baluarte/wiki/%5B12%5D-TESTE-DE-API-LOGIN). Tem as 4 seções: **Modelagem**, **Documentação do endpoint**, **Implementação no Postman** e **Resultados**.
 
-> **Pré-requisito para reproduzir:** stub local no ar (`node server.js` → `http://localhost:8080`) e **executar o login (CT-L1) antes**, pois a coleção captura o token e o injeta nas requisições de varredura.
+> **Pré-requisito para reproduzir:** stub local no ar (`node server.js` → `http://localhost:8080`) e **executar o login (CT01) antes**, pois a coleção captura o token e o injeta nas requisições de varredura.
 
 ---
 
 ## 1. Modelagem (Partição de Equivalência)
 
-**Endpoint sob teste:** `POST /api/scans`
-**Técnica:** Partição de Equivalência sobre o identificador do ativo e a presença de autenticação.
-**Objetivo:** validar que a varredura só inicia para ativos existentes e **com status "Ativo"**, e que a rota é protegida — requisito **R4 / Modo de falha F4 (varredura em ativo inativo)** e **R2 (controle de acesso)**.
-
-### Classes de Equivalência
-
-| Classe | Condição | Tipo |
-|---|---|---|
-| CE1 | Token válido + `ativoId` de ativo com status **Ativo** | **Válida** |
-| CE2 | Token válido + `ativoId` de ativo **Inativo** | Inválida |
-| CE3 | Token válido + `ativoId` **inexistente** | Inválida |
-| CE4 | **Sem token** (requisição não autenticada) | Inválida |
-| CE5 | Token válido + `ativoId` **ausente** no corpo | Inválida |
+**Endpoint:** `POST /api/scans`
+**Técnica:** Partição de Equivalência sobre o identificador do ativo e a presença de autenticação. Atende ao requisito **R4 / Modo de falha F4 (varredura em ativo inativo)** e **R2 (controle de acesso)**.
 
 > Dados de apoio no stub: `ativo-001` (status **Ativo**), `ativo-002` (status **Inativo**).
 
-### Casos de Teste
+### Partições de Equivalência
 
-| ID | Classe | Entrada | Resultado Esperado | Tipo |
-|---|---|---|---|---|
-| CT-S1 | CE1 | Bearer válido + `{ "ativoId": "ativo-001" }` | HTTP 201, varredura enfileirada (`EM_FILA`) | Válido |
-| CT-S2 | CE2 | Bearer válido + `{ "ativoId": "ativo-002" }` | HTTP 422, `ATIVO_INATIVO` | Inválido |
-| CT-S3 | CE3 | Bearer válido + `{ "ativoId": "ativo-999" }` | HTTP 404, `ATIVO_NAO_ENCONTRADO` | Inválido |
-| CT-S4 | CE4 | Sem header `Authorization` + `{ "ativoId": "ativo-001" }` | HTTP 401, `TOKEN_AUSENTE` | Inválido |
-| CT-S5 | CE5 | Bearer válido + `{}` | HTTP 400, `ATIVO_OBRIGATORIO` | Inválido |
+| Índice | Partição | Descrição | Resultado Esperado |
+|---|---|---|---|
+| P1 | Ativo com status Ativo | Token válido + `ativoId` de ativo **Ativo** | 201 — Varredura enfileirada |
+| P2 | Ativo Inativo | Token válido + `ativoId` de ativo **Inativo** | 422 — Ativo inativo |
+| P3 | Ativo inexistente | Token válido + `ativoId` inexistente | 404 — Ativo não encontrado |
+| P4 | Requisição sem token | Sem header `Authorization` | 401 — Token não fornecido |
+| P5 | `ativoId` ausente | Token válido + corpo sem `ativoId` | 400 — ativoId é obrigatório |
 
-**Critério de aprovação:** apenas a CE1 enfileira a varredura. Ativo inativo, inexistente, ausência de token ou de `ativoId` bloqueiam a operação com o código de erro específico.
+### Casos de teste
+
+**CT01 — Partição P1: Ativo com status Ativo**
+`Header: Authorization: Bearer <token>`
+```json
+{
+  "ativoId": "ativo-001"
+}
+```
+Resultado esperado
+```
+201 — Varredura enfileirada (EM_FILA)
+```
+
+**CT02 — Partição P2: Ativo Inativo**
+`Header: Authorization: Bearer <token>`
+```json
+{
+  "ativoId": "ativo-002"
+}
+```
+Resultado esperado
+```
+422 — Varredura não permitida: ativo está inativo
+```
+
+**CT03 — Partição P3: Ativo inexistente**
+`Header: Authorization: Bearer <token>`
+```json
+{
+  "ativoId": "ativo-999"
+}
+```
+Resultado esperado
+```
+404 — Ativo não encontrado
+```
+
+**CT04 — Partição P4: Requisição sem token**
+`(sem header Authorization)`
+```json
+{
+  "ativoId": "ativo-001"
+}
+```
+Resultado esperado
+```
+401 — Token não fornecido
+```
+
+**CT05 — Partição P5: ativoId ausente**
+`Header: Authorization: Bearer <token>`
+```json
+{}
+```
+Resultado esperado
+```
+400 — ativoId é obrigatório
+```
 
 ---
 
 ## 2. Documentação do Endpoint
 
-**Método e rota**
-
+**Endpoint**
 ```
 POST /api/scans
 ```
 
-**Headers**
+**Descrição**
+
+Inicia (enfileira) uma varredura de vulnerabilidades sobre um ativo. Rota **autenticada** (Bearer token); só permite varredura em ativos **existentes** e com status **Ativo**.
+
+**Requisição — Headers**
 
 | Key | Value |
 |---|---|
 | Content-Type | application/json |
 | Authorization | Bearer &lt;token&gt; |
 
-**Body (Request)**
+**Requisição — Body**
 
 ```json
 {
@@ -87,29 +137,60 @@ POST /api/scans
 }
 ```
 
-`404 — Ativo não encontrado` · `400 — ativoId ausente` (`ATIVO_OBRIGATORIO`) · `401 — Token não fornecido` (`TOKEN_AUSENTE`) / token inválido (`TOKEN_INVALIDO`).
+`404 — Ativo não encontrado`
+```json
+{
+  "status": "erro",
+  "mensagem": "Ativo não encontrado",
+  "codigoErro": "ATIVO_NAO_ENCONTRADO",
+  "timestamp": "2026-06-18T02:41:53Z"
+}
+```
+
+`401 — Token não fornecido`
+```json
+{
+  "status": "erro",
+  "mensagem": "Token não fornecido",
+  "codigoErro": "TOKEN_AUSENTE",
+  "timestamp": "2026-06-18T02:41:53Z"
+}
+```
+
+`400 — ativoId obrigatório`
+```json
+{
+  "status": "erro",
+  "mensagem": "ativoId é obrigatório",
+  "codigoErro": "ATIVO_OBRIGATORIO",
+  "timestamp": "2026-06-18T02:41:53Z"
+}
+```
 
 ---
 
 ## 3. Implementação no Postman
 
-**Coleção:** `Baluarte-N2AT1.postman_collection.json` (pasta **2. Varredura**). A varredura usa `Authorization: Bearer {{token}}`, onde `{{token}}` é capturado automaticamente pela CT-L1 do login — por isso **rode a coleção inteira, na ordem** (Login → Varredura), ou rode a CT-L1 antes.
+**Coleção:** `Baluarte-N2AT1.postman_collection.json` (pasta **2. Varredura**). A varredura usa `Authorization: Bearer {{token}}`, onde `{{token}}` é capturado automaticamente pela CT01 do login — por isso **rode a coleção inteira, na ordem** (Login → Varredura), ou rode a CT01 antes.
+
+**URL**
+```
+POST http://localhost:8080/api/scans
+```
 
 **Configuração padrão da requisição**
-
-`POST {{baseUrl}}/api/scans`
 
 | Seção | Valor |
 |---|---|
 | Headers | `Content-Type: application/json` |
-| Autenticação | `Bearer {{token}}` (exceto CT-S4, que testa a ausência de token) |
+| Autenticação | `Bearer {{token}}` (exceto CT04, que testa a ausência de token) |
 
-### CT-S1 — CE1 ativo Ativo
+### Caso de Teste 01 — Ativo com status Ativo
 **Body (Request)**
 ```json
 { "ativoId": "ativo-001" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 201", function () {
     pm.response.to.have.status(201);
@@ -121,12 +202,12 @@ pm.test("Varredura enfileirada (EM_FILA)", function () {
 });
 ```
 
-### CT-S2 — CE2 ativo Inativo
+### Caso de Teste 02 — Ativo Inativo
 **Body (Request)**
 ```json
 { "ativoId": "ativo-002" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 422", function () {
     pm.response.to.have.status(422);
@@ -136,12 +217,12 @@ pm.test("Ativo inativo bloqueia a varredura", function () {
 });
 ```
 
-### CT-S3 — CE3 ativo inexistente
+### Caso de Teste 03 — Ativo inexistente
 **Body (Request)**
 ```json
 { "ativoId": "ativo-999" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 404", function () {
     pm.response.to.have.status(404);
@@ -151,14 +232,14 @@ pm.test("Ativo não encontrado", function () {
 });
 ```
 
-### CT-S4 — CE4 requisição sem token
+### Caso de Teste 04 — Requisição sem token
 > Nesta requisição o header `Authorization` é **removido** de propósito.
 
 **Body (Request)**
 ```json
 { "ativoId": "ativo-001" }
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 401", function () {
     pm.response.to.have.status(401);
@@ -168,12 +249,12 @@ pm.test("Token não fornecido", function () {
 });
 ```
 
-### CT-S5 — CE5 ativoId ausente
+### Caso de Teste 05 — ativoId ausente
 **Body (Request)**
 ```json
 {}
 ```
-**Tests (Postman - Tests)**
+**Testes (Postman - Tests)**
 ```javascript
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
@@ -183,7 +264,7 @@ pm.test("ativoId é obrigatório", function () {
 });
 ```
 
-**Como executar:** com o stub no ar, no Postman use *Run collection* (coleção inteira, para o token fluir do login) ou, via CLI:
+**Execução:** com o stub no ar, no Postman use *Run collection* (coleção inteira, para o token fluir do login) ou, via CLI:
 ```
 newman run Baluarte-N2AT1.postman_collection.json -e Baluarte-local.postman_environment.json
 ```
@@ -192,19 +273,24 @@ newman run Baluarte-N2AT1.postman_collection.json -e Baluarte-local.postman_envi
 
 ## 4. Resultados
 
-Execução real contra `http://localhost:8080` (Newman). **5 requisições · 10 asserções · 0 falhas.**
+**Endpoint testado:** `POST /api/scans`
 
-| Caso | Resultado esperado | Resultado obtido | Status |
-|---|---|---|---|
-| CT-S1 | 201 — `EM_FILA` | 201 — `EM_FILA` | ✅ Aprovado |
-| CT-S2 | 422 — `ATIVO_INATIVO` | 422 — `ATIVO_INATIVO` | ✅ Aprovado |
-| CT-S3 | 404 — `ATIVO_NAO_ENCONTRADO` | 404 — `ATIVO_NAO_ENCONTRADO` | ✅ Aprovado |
-| CT-S4 | 401 — `TOKEN_AUSENTE` | 401 — `TOKEN_AUSENTE` | ✅ Aprovado |
-| CT-S5 | 400 — `ATIVO_OBRIGATORIO` | 400 — `ATIVO_OBRIGATORIO` | ✅ Aprovado |
+### Ambiente de testes
 
-### Evidências (Response Body — Postman)
+| Item | Valor |
+|---|---|
+| Ferramenta | Postman / Newman |
+| Ambiente | Local (localhost) |
+| Base URL | http://localhost:8080 |
+| Data de execução | 18/06/2026 |
 
-**CT-S1 — 201**
+### Casos de Teste e Evidências
+
+**CT01 — Ativo com status Ativo**
+Resultado esperado: 201 — Varredura enfileirada
+Resultado obtido: 201 — Varredura enfileirada
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "sucesso",
@@ -218,7 +304,11 @@ Execução real contra `http://localhost:8080` (Newman). **5 requisições · 10
 }
 ```
 
-**CT-S2 — 422**
+**CT02 — Ativo Inativo**
+Resultado esperado: 422 — Ativo inativo
+Resultado obtido: 422 — Ativo inativo
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -228,7 +318,11 @@ Execução real contra `http://localhost:8080` (Newman). **5 requisições · 10
 }
 ```
 
-**CT-S3 — 404**
+**CT03 — Ativo inexistente**
+Resultado esperado: 404 — Ativo não encontrado
+Resultado obtido: 404 — Ativo não encontrado
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -238,7 +332,11 @@ Execução real contra `http://localhost:8080` (Newman). **5 requisições · 10
 }
 ```
 
-**CT-S4 — 401**
+**CT04 — Requisição sem token**
+Resultado esperado: 401 — Token não fornecido
+Resultado obtido: 401 — Token não fornecido
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -248,7 +346,11 @@ Execução real contra `http://localhost:8080` (Newman). **5 requisições · 10
 }
 ```
 
-**CT-S5 — 400**
+**CT05 — ativoId ausente**
+Resultado esperado: 400 — ativoId é obrigatório
+Resultado obtido: 400 — ativoId é obrigatório
+Status: **Aprovado**
+Evidência (Response Body - Postman)
 ```json
 {
   "status": "erro",
@@ -258,4 +360,10 @@ Execução real contra `http://localhost:8080` (Newman). **5 requisições · 10
 }
 ```
 
-**Conclusão:** apenas a CE1 (ativo existente e Ativo, com token válido) enfileira a varredura. Ativo inativo (422), inexistente (404), ausência de token (401) e `ativoId` ausente (400) são corretamente bloqueados, validando a proteção da rota e a regra de status do ativo.
+### Resumo dos resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 5 | 5 | 0 |
+
+**Conclusão:** apenas a partição válida (P1: ativo existente e Ativo, com token) enfileira a varredura. Ativo inativo (422), inexistente (404), ausência de token (401) e `ativoId` ausente (400) são corretamente bloqueados, sem divergência entre esperado e obtido, validando a proteção da rota e a regra de status do ativo.
