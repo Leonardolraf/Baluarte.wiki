@@ -306,6 +306,9 @@ Resultado esperado: 201 — Usuário cadastrado com sucesso
 Resultado obtido: 201 — Usuário cadastrado com sucesso
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-U1](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-U1.png)
+
 ```json
 {
   "status": "sucesso",
@@ -324,6 +327,9 @@ Resultado esperado: 400 — Nome é obrigatório
 Resultado obtido: 400 — Nome é obrigatório
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-U2](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-U2.png)
+
 ```json
 {
   "status": "erro",
@@ -338,6 +344,9 @@ Resultado esperado: 400 — Email inválido
 Resultado obtido: 400 — Email inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-U3](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-U3.png)
+
 ```json
 {
   "status": "erro",
@@ -352,6 +361,9 @@ Resultado esperado: 400 — Perfil inválido
 Resultado obtido: 400 — Perfil inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-U4](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-U4.png)
+
 ```json
 {
   "status": "erro",
@@ -366,6 +378,9 @@ Resultado esperado: 409 — Email já cadastrado
 Resultado obtido: 409 — Email já cadastrado
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-U5](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-U5.png)
+
 ```json
 {
   "status": "erro",

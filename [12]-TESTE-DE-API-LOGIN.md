@@ -326,6 +326,9 @@ Resultado esperado: 200 — Autenticado com sucesso
 Resultado obtido: 200 — Autenticado com sucesso
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-L1](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-L1.png)
+
 ```json
 {
   "status": "sucesso",
@@ -344,6 +347,9 @@ Resultado esperado: 400 — Formato de e-mail inválido
 Resultado obtido: 400 — Formato de e-mail inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-L2](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-L2.png)
+
 ```json
 {
   "status": "erro",
@@ -358,6 +364,9 @@ Resultado esperado: 401 — E-mail ou senha inválidos
 Resultado obtido: 401 — E-mail ou senha inválidos
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-L3](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-L3.png)
+
 ```json
 {
   "status": "erro",
@@ -372,6 +381,9 @@ Resultado esperado: 400 — E-mail é obrigatório
 Resultado obtido: 400 — E-mail é obrigatório
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-L4](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-L4.png)
+
 ```json
 {
   "status": "erro",
@@ -386,6 +398,9 @@ Resultado esperado: 401 — E-mail ou senha inválidos
 Resultado obtido: 401 — E-mail ou senha inválidos
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-L5](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-L5.png)
+
 ```json
 {
   "status": "erro",
@@ -400,6 +415,9 @@ Resultado esperado: 400 — Senha é obrigatória
 Resultado obtido: 400 — Senha é obrigatória
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-L6](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-L6.png)
+
 ```json
 {
   "status": "erro",

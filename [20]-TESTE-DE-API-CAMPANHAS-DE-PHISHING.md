@@ -296,6 +296,9 @@ Resultado esperado: 201 — Campanha criada com sucesso
 Resultado obtido: 201 — Campanha criada com sucesso
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-C1](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-C1.png)
+
 ```json
 {
   "status": "sucesso",
@@ -315,6 +318,9 @@ Resultado esperado: 422 — Destinatário não autorizado
 Resultado obtido: 422 — Destinatário não autorizado
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-C2](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-C2.png)
+
 ```json
 {
   "status": "erro",
@@ -329,6 +335,9 @@ Resultado esperado: 400 — Formato de e-mail inválido
 Resultado obtido: 400 — Formato de e-mail inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-C3](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-C3.png)
+
 ```json
 {
   "status": "erro",
@@ -343,6 +352,9 @@ Resultado esperado: 400 — Template é obrigatório
 Resultado obtido: 400 — Template é obrigatório
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-C4](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-C4.png)
+
 ```json
 {
   "status": "erro",
@@ -357,6 +369,9 @@ Resultado esperado: 400 — Nome da campanha é obrigatório
 Resultado obtido: 400 — Nome da campanha é obrigatório
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-C5](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-C5.png)
+
 ```json
 {
   "status": "erro",

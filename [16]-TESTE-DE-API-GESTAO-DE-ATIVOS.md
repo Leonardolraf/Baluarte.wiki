@@ -296,6 +296,9 @@ Resultado esperado: 201 — Ativo cadastrado com sucesso
 Resultado obtido: 201 — Ativo cadastrado com sucesso
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-A1](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-A1.png)
+
 ```json
 {
   "status": "sucesso",
@@ -315,6 +318,9 @@ Resultado esperado: 400 — Nome do ativo é obrigatório
 Resultado obtido: 400 — Nome do ativo é obrigatório
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-A2](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-A2.png)
+
 ```json
 {
   "status": "erro",
@@ -329,6 +335,9 @@ Resultado esperado: 400 — Tipo de ativo inválido
 Resultado obtido: 400 — Tipo de ativo inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-A3](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-A3.png)
+
 ```json
 {
   "status": "erro",
@@ -343,6 +352,9 @@ Resultado esperado: 400 — Host inválido
 Resultado obtido: 400 — Host inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-A4](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-A4.png)
+
 ```json
 {
   "status": "erro",
@@ -357,6 +369,9 @@ Resultado esperado: 409 — Ativo já cadastrado
 Resultado obtido: 409 — Ativo já cadastrado
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-A5](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-A5.png)
+
 ```json
 {
   "status": "erro",

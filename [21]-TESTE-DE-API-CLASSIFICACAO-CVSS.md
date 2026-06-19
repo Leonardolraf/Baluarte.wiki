@@ -337,6 +337,9 @@ Resultado esperado: 200 — Baixo
 Resultado obtido: 200 — Baixo
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F1](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F1.png)
+
 ```json
 {
   "status": "sucesso",
@@ -352,6 +355,9 @@ Resultado esperado: 200 — Médio
 Resultado obtido: 200 — Médio
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F2](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F2.png)
+
 ```json
 {
   "status": "sucesso",
@@ -367,6 +373,9 @@ Resultado esperado: 200 — Médio
 Resultado obtido: 200 — Médio
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F3](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F3.png)
+
 ```json
 {
   "status": "sucesso",
@@ -382,6 +391,9 @@ Resultado esperado: 200 — Alto
 Resultado obtido: 200 — Alto
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F4](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F4.png)
+
 ```json
 {
   "status": "sucesso",
@@ -397,6 +409,9 @@ Resultado esperado: 200 — Alto
 Resultado obtido: 200 — Alto
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F5](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F5.png)
+
 ```json
 {
   "status": "sucesso",
@@ -412,6 +427,9 @@ Resultado esperado: 200 — Crítico
 Resultado obtido: 200 — Crítico
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F6](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F6.png)
+
 ```json
 {
   "status": "sucesso",
@@ -427,6 +445,9 @@ Resultado esperado: 200 — Crítico
 Resultado obtido: 200 — Crítico
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F7](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F7.png)
+
 ```json
 {
   "status": "sucesso",
@@ -442,6 +463,9 @@ Resultado esperado: 400 — CVSS inválido
 Resultado obtido: 400 — CVSS inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F8](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F8.png)
+
 ```json
 {
   "status": "erro",
@@ -456,6 +480,9 @@ Resultado esperado: 400 — CVSS inválido
 Resultado obtido: 400 — CVSS inválido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-F9](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-F9.png)
+
 ```json
 {
   "status": "erro",

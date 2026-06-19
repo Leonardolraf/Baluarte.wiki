@@ -291,6 +291,9 @@ Resultado esperado: 201 — Varredura enfileirada
 Resultado obtido: 201 — Varredura enfileirada
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-S1](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-S1.png)
+
 ```json
 {
   "status": "sucesso",
@@ -309,6 +312,9 @@ Resultado esperado: 422 — Ativo inativo
 Resultado obtido: 422 — Ativo inativo
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-S2](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-S2.png)
+
 ```json
 {
   "status": "erro",
@@ -323,6 +329,9 @@ Resultado esperado: 404 — Ativo não encontrado
 Resultado obtido: 404 — Ativo não encontrado
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-S3](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-S3.png)
+
 ```json
 {
   "status": "erro",
@@ -337,6 +346,9 @@ Resultado esperado: 401 — Token não fornecido
 Resultado obtido: 401 — Token não fornecido
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-S4](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-S4.png)
+
 ```json
 {
   "status": "erro",
@@ -351,6 +363,9 @@ Resultado esperado: 400 — ativoId é obrigatório
 Resultado obtido: 400 — ativoId é obrigatório
 Status: **Aprovado**
 Evidência (Response Body - Postman)
+
+![Print do Postman — CT-S5](https://raw.githubusercontent.com/wiki/Leonardolraf/Baluarte/CT-S5.png)
+
 ```json
 {
   "status": "erro",
