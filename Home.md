@@ -68,3 +68,9 @@ Combina varredura automática de vulnerabilidades OWASP Top 10 com campanhas de 
 [[22] TESTE DE UI - CADASTRO DE ATIVO](https://github.com/Leonardolraf/Baluarte/wiki/%5B22%5D-TESTE-DE-UI-CADASTRO-DE-ATIVO)
 
 [[23] TESTE DE UI - RESET DE SENHA](https://github.com/Leonardolraf/Baluarte/wiki/%5B23%5D-TESTE-DE-UI-RESET-DE-SENHA)
+
+---
+
+### **--- ERROS NOS TESTES (24/11/2026) ---**
+
+[[24] ERROS DETECTADOS E CORRIGIDOS](https://github.com/Leonardolraf/Baluarte/wiki/%5B24%5D-ERROS-DETECTADOS-E-CORRIGIDOS)
